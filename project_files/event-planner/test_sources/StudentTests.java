@@ -9,11 +9,43 @@ import java.time.LocalDateTime;
 public class StudentTests {
 
     @Test
-    void exampleHeightTestToComplete() {
+    void singleEventHasHeightOne() {
         EventTree tree = new EventTree();
-        // TODO Task 2: add events and replace this placeholder with a meaningful assertion.
+        tree.add(new Performance("E1", "Noon Show",
+                LocalDateTime.of(2026, 7, 18, 12, 0),
+                30, 100, "Stage A", "Test Artist"));
+
+        assertEquals(1, tree.height());
+    }
+    @Test
+    void emptyTreeHasHeightZero() {
+        EventTree tree = new EventTree();
         assertEquals(0, tree.height());
     }
+
+    @Test
+    void heightUsesDeeperBranch() {
+        EventTree tree = new EventTree();
+
+        tree.add(new Performance("P1", "Heavy at High Noon",
+                LocalDateTime.of(2026, 7, 18, 12, 0),
+                45, 160, "Main Stage", "Black Diamond Heavies"));
+
+        tree.add(new Performance("P2", "Fuzz Days",
+                LocalDateTime.of(2026, 7, 18, 10, 0),
+                30, 80, "Raw Stage", "The Black Keys"));
+
+        tree.add(new Performance("P3", "Smell the Feedback",
+                LocalDateTime.of(2026, 7, 18, 9, 0),
+                25, 60, "Raw Stage", "Fu Manchu"));
+
+        tree.add(new Performance("P4", "Desert Rock Sessions",
+                LocalDateTime.of(2026, 7, 18, 13, 0),
+                50, 200, "Main Stage", "Queens of the Stone Age"));
+
+        assertEquals(3, tree.height());
+    }
+
 
     @Test
     void sortingTestsToComplete() {
@@ -42,5 +74,24 @@ public class StudentTests {
         assertEquals("Test Artist", performance.getArtist());
         assertEquals("12:00 Amber Sky (performance with Test Artist, Main Stage)",
                 performance.toString());
+    }
+
+    @Test
+    void findCountsNodesForHitAndMiss() {
+        EventTree tree = new EventTree();
+        var events = EventData.chronological();
+        FestivalEvent target = events.getLast();
+
+        tree.add(events.getFirst());
+        tree.add(target);
+
+        EventTree.SearchResult hit = tree.find(target.getStartTime(), target.getTitle());
+        assertSame(target, hit.event());
+        assertEquals(2, hit.nodesVisited());
+
+        EventTree.SearchResult miss = tree.find(
+                target.getStartTime().plusMinutes(15), "Not Scheduled");
+        assertNull(miss.event());
+        assertEquals(2, miss.nodesVisited());
     }
 }

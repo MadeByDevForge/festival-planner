@@ -1,4 +1,6 @@
 import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class TreeExperiment {
     public static void main(String[] args) {
@@ -25,15 +27,21 @@ public class TreeExperiment {
         EventTree tree = buildTree(events);
         System.out.println("\n=== " + label + " ===");
         System.out.println("Size: " + tree.size());
-        System.out.println("Height: " + tree.height()); // TODO will be meaningful after Task 2a
+        System.out.println("Height: " + tree.height());
         System.out.println(tree.sideways());
 
-        // TODO Task 2b/2c:
-        // choose the searches requested in the assignment, record nodesVisited(),
-        // and organise the output so that the three trees are easy to compare.
-        FestivalEvent target = EventData.chronological().getLast();
-        EventTree.SearchResult result = tree.find(target.getStartTime(), target.getTitle());
-        System.out.println("Example search for " + target.getTitle() +
-                ": nodes visited = " + result.nodesVisited());
+        LocalDate festivalDate = events.getFirst().getStartTime().toLocalDate();
+
+        printSearch(tree, festivalDate.atTime(10, 0), "Amber Sky");
+        printSearch(tree, festivalDate.atTime(13, 30), "Harbour");
+        printSearch(tree, festivalDate.atTime(17, 0), "Open Water");
+        printSearch(tree, festivalDate.atTime(17, 15), "Not Scheduled");
     }
+
+        private static void printSearch(EventTree tree, LocalDateTime startTime, String title) {
+            EventTree.SearchResult result = tree.find(startTime, title);
+            System.out.println("Search for " + title + " at " + startTime.toLocalTime() +
+                    ": found = " + (result.event() != null) +
+                    ", nodes visited = " + result.nodesVisited());
+        }
 }
