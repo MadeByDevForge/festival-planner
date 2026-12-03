@@ -5,9 +5,14 @@ public class GraphExperiment {
         investigate("Graph B", GraphData.graphB(), "Entrance", "Workshop", true);
 
         // Replace this with your student ID number specified in the assessment instructions.
-        long seed = 12345L;
+        long seed = 3515350;
         SiteGraph generated = GraphData.generatedGraph(seed);
         investigate("Generated graph (seed " + seed + ")", generated, "L0", "L17", true);
+
+        SearchResult workshopDfs = GraphData.graphA()
+                .depthFirstSearch("Entrance", "Workshop");
+        System.out.println("Graph A Workshop visit order: " + workshopDfs.visitedOrder());
+        System.out.println("Graph A Workshop route: " + workshopDfs.route());
     }
 
     private static void investigate(String name, SiteGraph graph,
@@ -24,12 +29,10 @@ public class GraphExperiment {
             GraphVisualiser.show(graph, bfs, label + " - BFS");
             GraphVisualiser.show(graph, dfs, label + " - DFS");
         }
-
-        // TODO Task 4b: record the maximum frontier size for each search
     }
 
     private static void print(String algorithm, SearchResult result) {
-        System.out.printf("%-4s route=%s, edges=%d, vertices visited=%d%n",
-                algorithm, result.route(), result.routeLengthInEdges(), result.verticesVisited());
+        System.out.printf("%-4s route=%s, edges=%d, vertices visited=%d, max frontier=%d%n",
+                algorithm, result.route(), result.routeLengthInEdges(), result.verticesVisited(), result.maxFrontier());
     }
 }

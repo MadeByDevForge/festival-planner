@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * Add your own focused tests here (or create additional test classes).
@@ -93,5 +94,19 @@ public class StudentTests {
                 target.getStartTime().plusMinutes(15), "Not Scheduled");
         assertNull(miss.event());
         assertEquals(2, miss.nodesVisited());
+    }
+
+    @Test
+    void bothSearchesStopAtStartWhenItIsTheGoal() {
+        SiteGraph graph = GraphData.graphA();
+
+        for (SearchResult result : List.of(
+                graph.breadthFirstSearch("Entrance", "Entrance"),
+                graph.depthFirstSearch("Entrance", "Entrance"))) {
+            assertTrue(result.found());
+            assertEquals(0, result.routeLengthInEdges());
+            assertEquals(1, result.verticesVisited());
+            assertEquals(1, result.maxFrontier());
+        }
     }
 }
