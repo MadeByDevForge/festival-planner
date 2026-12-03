@@ -9,6 +9,7 @@ public class GraphExperiment {
         SiteGraph generated = GraphData.generatedGraph(seed);
         investigate("Generated graph (seed " + seed + ")", generated, "L0", "L17", true);
 
+        // Run iterative DFS on Graph A to compare with the recursive hand trace.
         SearchResult workshopDfs = GraphData.graphA()
                 .depthFirstSearch("Entrance", "Workshop");
         System.out.println("Graph A Workshop visit order: " + workshopDfs.visitedOrder());

@@ -34,6 +34,7 @@ public class SiteGraph {
         Set<String> discovered = new HashSet<>();
 
         frontier.add(start);
+        // Count the start vertex while it is waiting to be processed.
         int maxFrontier = 1;
         discovered.add(start);
 
@@ -43,6 +44,8 @@ public class SiteGraph {
             if (current.equals(goal)) return result(start, goal, parent, visitedOrder, maxFrontier);
 
             for (String neighbour : adjacency.get(current)) {
+                // Record discovery and the parent when pushing a vertex.
+                // The visit order records it later, when it is popped.
                 if (discovered.add(neighbour)) {
                     parent.put(neighbour, current);
                     frontier.add(neighbour);

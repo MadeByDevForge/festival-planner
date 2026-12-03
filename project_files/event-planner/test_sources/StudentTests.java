@@ -2,6 +2,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Add your own focused tests here (or create additional test classes).
@@ -49,10 +50,27 @@ public class StudentTests {
 
 
     @Test
-    void sortingTestsToComplete() {
-        // TODO Task 5: test normal ordering and ties in start time/audience/title.
-        assertTrue(true);
+    void quickSortUsesTimeThenAudienceThenTitle() {
+        // The early show has the smallest audience, so start time must take priority.
+        // The noon shows test descending audience order and case-insensitive title order.
+        FestivalEvent early = show("P1", "Early Riffs", 11, 20);
+        FestivalEvent popular = show("P2", "Zulu Rock", 12, 120);
+        FestivalEvent apple = show("P3", "apple Jam", 12, 80);
+        FestivalEvent banana = show("P4", "Banana Fuzz", 12, 80);
+
+        List<FestivalEvent> events = new ArrayList<>(
+                List.of(banana, apple, popular, early));
+
+        FestivalSorter.quickSort(events);
+
+        assertEquals(List.of(early, popular, apple, banana), events);
     }
+
+    private FestivalEvent show(String id, String title, int hour, int audience) {
+        return new Performance(id, title, LocalDateTime.of(2026, 7, 18, hour, 0),
+                30, audience, "Raw Stage", "Test Artist");
+    }
+
     @Test
     void workshopPreservesEventDetails() {
         LocalDateTime start = LocalDateTime.of(2026, 7, 18, 10, 0);

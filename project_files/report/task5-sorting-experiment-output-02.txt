@@ -1,0 +1,22 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 /Users/fourtreesdesignco/Library/Java/JavaVirtualMachines/openjdk-25.0.2/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=50097 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/fourtreesdesignco/Documents/GitHub/festival-planner/project_files/event-planner/out/test/event-planner:/Users/fourtreesdesignco/Documents/GitHub/festival-planner/project_files/event-planner/out/production/event-planner:/Users/fourtreesdesignco/.m2/repository/org/junit/jupiter/junit-jupiter/5.8.1/junit-jupiter-5.8.1.jar:/Users/fourtreesdesignco/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.8.1/junit-jupiter-api-5.8.1.jar:/Users/fourtreesdesignco/.m2/repository/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar:/Users/fourtreesdesignco/.m2/repository/org/junit/platform/junit-platform-commons/1.8.1/junit-platform-commons-1.8.1.jar:/Users/fourtreesdesignco/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/fourtreesdesignco/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.8.1/junit-jupiter-params-5.8.1.jar:/Users/fourtreesdesignco/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.8.1/junit-jupiter-engine-5.8.1.jar:/Users/fourtreesdesignco/.m2/repository/org/junit/platform/junit-platform-engine/1.8.1/junit-platform-engine-1.8.1.jar SortingExperiment\
+Two-event check: 1 comparisons\
+Chronological: 34 comparisons\
+Reverse chronological: 36 comparisons\
+Ordering C: 59 comparisons\
+200 sorted: 1153 comparisons\
+200 shuffled: 1552 comparisons\
+1000 sorted: 7987 comparisons\
+1000 shuffled: 11337 comparisons\
+10 Silent Discos: 45 comparisons\
+20 Silent Discos: 190 comparisons\
+40 Silent Discos: 780 comparisons\
+\
+Process finished with exit code 0\
+}

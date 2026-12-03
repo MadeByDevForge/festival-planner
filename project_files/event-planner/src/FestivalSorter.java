@@ -3,6 +3,10 @@ import java.util.List;
 public final class FestivalSorter {
     private FestivalSorter() { }
 
+    static long quickSortAndCount(List<FestivalEvent> events) {
+        return quickSort(events, 0, events.size() - 1);
+    }
+
     /**
      * Task 5: sort in festival display order using recursive quicksort.
      * Do not replace this with List.sort(), Collections.sort(), streams.sorted(), etc.
@@ -13,9 +17,17 @@ public final class FestivalSorter {
         quickSort(events, 0, events.size() - 1);
     }
 
-    private static void quickSort(List<FestivalEvent> events, int low, int high) {
-        // TODO Task 5: recursive quicksort implementation.
-        // The supplied partition() method below may be used as part of your solution.
+    private static long quickSort(List<FestivalEvent> events, int low, int high) {
+        if (low >= high) {
+            return 0;
+        }
+
+        int pivotIndex = partition(events, low, high);
+        // The pivot is in its final position. Only sort the ranges on either side.
+        long leftCount = quickSort(events, low, pivotIndex - 1);
+        long rightCount = quickSort(events, pivotIndex + 1, high);
+        // partition() compares each non-pivot event once, making high - low calls.
+        return (high - low) + leftCount + rightCount;
     }
 
     private static int partition(List<FestivalEvent> events, int low, int high) {
@@ -43,8 +55,22 @@ public final class FestivalSorter {
      * 3. if still equal, title alphabetically, ignoring case
      */
     static int compareEvents(FestivalEvent a, FestivalEvent b) {
-        // TODO Task 5: implement the three-level comparison rule.
-        return 0;
+        if (a.getStartTime().isBefore(b.getStartTime())) {
+            return -1;
+        }
+        if (a.getStartTime().isAfter(b.getStartTime())) {
+            return 1;
+        }
+        int audienceA = a.getExpectedAudience();
+        int audienceB = b.getExpectedAudience();
+
+        if (audienceA > audienceB) {
+            return -1;
+        }
+        if (audienceA < audienceB) {
+            return 1;
+        }
+        return a.getTitle().compareToIgnoreCase(b.getTitle());
     }
 
     private static void swap(List<FestivalEvent> events, int i, int j) {
